@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Pro | Gestão Financeira Pessoal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2d3748;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #dd6b20;
+            --danger-color: #e53e3e;
+            --info-color: #805ad5;
+            --light-color: #f7fafc;
+            --dark-color: #2d3748;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #2d3748;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 16px;
+            gap: 16px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding-bottom: 80px; /* Espaço para a barra de navegação */
+        }
+
+        header {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(49, 130, 206, 0.3);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Menu Hambúrguer */
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(49, 130, 206, 0.1);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .menu-sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .menu-sidebar.active {
+            right: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .menu-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #718096;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .close-menu:hover {
+            color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.1);
+        }
+
+        .month-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .month-selector select, .month-selector button {
+            padding: 12px 14px;
+            border-radius: var(--border-radius);
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .month-selector select:focus, .month-selector button:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .current-month {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 16px;
+            text-align: center;
+            background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            border: 1px solid #e2e8f0;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .quick-action-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .quick-action-btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+            color: var(--accent-color);
+        }
+
+        .quick-action-btn i {
+            font-size: 16px;
+            color: var(--accent-color);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            border-left: 5px solid;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: inherit;
+            opacity: 0.8;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-card.saldo {
+            border-left-color: var(--primary-color);
+            background: linear-gradient(135deg, #fff 0%, #f7fafc 100%);
+        }
+
+        .dashboard-card.entrada {
+            border-left-color: var(--success-color);
+            background: linear-gradient(135deg, #fff 0%, #f0fff4 100%);
+        }
+
+        .dashboard-card.saida {
+            border-left-color: var(--danger-color);
+            background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+        }
+
+        .dashboard-card.vale {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(135deg, #fff 0%, #fffaf0 100%);
+        }
+
+        .dashboard-card.contas-fixas {
+            border-left-color: #e53e3e;
+            background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+        }
+
+        .dashboard-card.gastos {
+            border-left-color: #dd6b20;
+            background: linear-gradient(135deg, #fff 0%, #fffaf0 100%);
+        }
+
+        .dashboard-card.terceiros {
+            border-left-color: var(--info-color);
+            background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+        }
+
+        .dashboard-card.santander {
+            border-left-color: #ec407a;
+            background: linear-gradient(135deg, #fff 0%, #fff5f7 100%);
+        }
+
+        .dashboard-card.nubank {
+            border-left-color: #8e44ad;
+            background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+        }
+
+        .dashboard-card.reservas {
+            border-left-color: #319795;
+            background: linear-gradient(135deg, #fff 0%, #f0fff4 100%);
+        }
+
+        .dashboard-card.receber-terceiros {
+            border-left-color: #4caf50;
+            background: linear-gradient(135deg, #fff 0%, #e8f5e9 100%);
+        }
+
+        .dashboard-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .dashboard-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-card.saldo .dashboard-card-icon {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2d3748 100%);
+        }
+
+        .dashboard-card.entrada .dashboard-card-icon {
+            background: linear-gradient(135deg, var(--success-color) 0%, #2f855a 100%);
+        }
+
+        .dashboard-card.saida .dashboard-card-icon {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #c53030 100%);
+        }
+
+        .dashboard-card.vale .dashboard-card-icon {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #c05621 100%);
+        }
+
+        .dashboard-card.contas-fixas .dashboard-card-icon {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        .dashboard-card.gastos .dashboard-card-icon {
+            background: linear-gradient(135deg, #dd6b20 0%, #c05621 100%);
+        }
+
+        .dashboard-card.terceiros .dashboard-card-icon {
+            background: linear-gradient(135deg, var(--info-color) 0%, #6b46c1 100%);
+        }
+
+        .dashboard-card.santander .dashboard-card-icon {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+        }
+
+        .dashboard-card.nubank .dashboard-card-icon {
+            background: linear-gradient(135deg, #8e44ad 0%, #6b46c1 100%);
+        }
+
+        .dashboard-card.reservas .dashboard-card-icon {
+            background: linear-gradient(135deg, #319795 0%, #2c7a7b 100%);
+        }
+
+        .dashboard-card.receber-terceiros .dashboard-card-icon {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        }
+
+        .dashboard-card h3 {
+            font-size: 12px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .dashboard-card .value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .dashboard-card.negative .value {
+            color: var(--danger-color);
+        }
+
+        .dashboard-card.positive .value {
+            color: var(--success-color);
+        }
+
+        .card-footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #edf2f7;
+            font-size: 11px;
+            color: #a0aec0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .trend.up {
+            color: var(--success-color);
+            background: rgba(56, 161, 105, 0.1);
+        }
+
+        .trend.down {
+            color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.1);
+        }
+
+        .trend.neutral {
+            color: #a0aec0;
+            background: rgba(160, 174, 192, 0.1);
+        }
+
+        /* Sistema de Abas para Mobile */
+        .tabs-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            display: none;
+        }
+
+        .tabs-container.active {
+            display: block;
+        }
+
+        .tabs-header {
+            display: flex;
+            overflow-x: auto;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-bottom: 2px solid #e2e8f0;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .tab {
+            padding: 16px 20px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            background: rgba(49, 130, 206, 0.05);
+        }
+
+        .tab-content {
+            padding: 0;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .table-wrapper {
+            overflow: auto;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            font-weight: 700;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        tr {
+            transition: var(--transition);
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 6px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #a0aec0;
+            padding: 40px;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .status-paid {
+            color: var(--success-color);
+            font-weight: 700;
+            background: rgba(56, 161, 105, 0.1);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .status-pending {
+            color: var(--warning-color);
+            font-weight: 700;
+            background: rgba(221, 107, 32, 0.1);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #718096;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.1);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: var(--transition);
+            color: #4a5568;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .form-row button {
+            flex: 1;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #2c5aa0 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(49, 130, 206, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(49, 130, 206, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #c53030 100%);
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #c05621 100%);
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .status-btn {
+            background: linear-gradient(135deg, var(--info-color) 0%, #6b46c1 100%);
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .danger-btn {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #c53030 100%);
+        }
+
+        .system-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .system-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .system-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .notification {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            padding: 14px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--success-color);
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            max-width: calc(100% - 32px);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger-color);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Barra de Navegação Mobile */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            color: #718096;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--accent-color);
+            background: rgba(49, 130, 206, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        /* Seções para navegação mobile */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Seção de Ações */
+        .actions-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .action-card i {
+            font-size: 32px;
+            color: var(--accent-color);
+        }
+
+        .action-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+                padding-bottom: 80px;
+            }
+            
+            header {
+                padding: 16px;
+            }
+            
+            .menu-sidebar {
+                width: 280px;
+            }
+            
+            .current-month {
+                margin: 0;
+            }
+            
+            .dashboard-card {
+                padding: 16px;
+            }
+            
+            .dashboard-card-header {
+                margin-bottom: 12px;
+            }
+            
+            .dashboard-card-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+                font-size: 16px;
+            }
+            
+            .dashboard-card .value {
+                font-size: 18px;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-section {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+            
+            .action-cell {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .modal-body {
+                padding: 16px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h1>Financial Pro</h1>
+                        <div class="subtitle">Sistema de Gestão Financeira</div>
+                    </div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Menu Hambúrguer -->
+        <div class="menu-overlay" id="menu-overlay" onclick="toggleMenu()"></div>
+        <div class="menu-sidebar" id="menu-sidebar">
+            <div class="menu-header">
+                <div class="menu-title">Navegação</div>
+                <button class="close-menu" onclick="toggleMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="month-selector">
+                <div class="current-month" id="current-month">Carregando...</div>
+                <button onclick="changeMonth(-1)">
+                    <i class="fas fa-chevron-left"></i> Mês Anterior
+                </button>
+                <button onclick="changeMonth(1)">
+                    Próximo Mês <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Seção Dashboard -->
+        <section class="section active" id="dashboard-section">
+            <div class="dashboard">
+                <div class="dashboard-card saldo" id="total-balance-card" onclick="openModal('income')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <h3>Saldo Total</h3>
+                            <div class="value" id="total-balance">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Disponível</span>
+                        <div class="trend" id="balance-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card entrada" onclick="openModal('income')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <h3>Total de Entradas</h3>
+                            <div class="value" id="total-income">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Receitas</span>
+                        <div class="trend" id="income-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card saida" onclick="openModal('expenses')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div>
+                            <h3>Total de Saídas</h3>
+                            <div class="value" id="total-expenses">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Despesas</span>
+                        <div class="trend" id="expenses-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card vale" onclick="openModal('allowance')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div>
+                            <h3>Vales</h3>
+                            <div class="value" id="allowance-dashboard">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Adiantamentos</span>
+                        <div class="trend" id="allowance-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card contas-fixas" onclick="openModal('fixedBills')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h3>Contas Fixas</h3>
+                            <div class="value" id="fixed-bills-dashboard">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Despesas fixas</span>
+                        <div class="trend" id="fixed-bills-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card gastos" onclick="openModal('expenses')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div>
+                            <h3>Gastos Variáveis</h3>
+                            <div class="value" id="expenses-dashboard">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Despesas variáveis</span>
+                        <div class="trend" id="variable-expenses-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card terceiros" onclick="openModal('expenses')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h3>Pagar a Terceiros</h3>
+                            <div class="value" id="third-parties-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Fornecedores</span>
+                        <div class="trend" id="third-parties-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card receber-terceiros" onclick="openModal('receiveThirdParties')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div>
+                            <h3>Receber de Terceiros</h3>
+                            <div class="value" id="receive-third-parties-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Clientes</span>
+                        <div class="trend" id="receive-third-parties-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card santander" onclick="openModal('expenses')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h3>Fatura Santander</h3>
+                            <div class="value" id="santander-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Cartão pessoal</span>
+                        <div class="trend" id="santander-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card nubank" onclick="openModal('expenses')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h3>Fatura Nubank</h3>
+                            <div class="value" id="nubank-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Cartão pessoal</span>
+                        <div class="trend" id="nubank-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card reservas" onclick="openModal('reserves')">
+                    <div class="dashboard-card-header">
+                        <div class="dashboard-card-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div>
+                            <h3>Reservas & Investimentos</h3>
+                            <div class="value" id="reserves-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Ativos financeiros</span>
+                        <div class="trend" id="reserves-trend">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Ações -->
+        <section class="section" id="actions-section">
+            <div class="actions-section">
+                <div class="action-card" onclick="openModal('income')">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Nova Entrada</h3>
+                </div>
+                <div class="action-card" onclick="openModal('expenses')">
+                    <i class="fas fa-minus-circle"></i>
+                    <h3>Novo Gasto</h3>
+                </div>
+                <div class="action-card" onclick="openModal('fixedBills')">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>Conta Fixa</h3>
+                </div>
+                <div class="action-card" onclick="openModal('reserves')">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Investimento</h3>
+                </div>
+                <div class="action-card" onclick="openModal('allowance')">
+                    <i class="fas fa-receipt"></i>
+                    <h3>Vale</h3>
+                </div>
+                <div class="action-card" onclick="openModal('receiveThirdParties')">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Receber de Terceiros</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Tabelas -->
+        <section class="section" id="tables-section">
+            <div class="tabs-container active" id="tables-container">
+                <div class="tabs-header">
+                    <div class="tab active" data-tab="income">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Entradas</span>
+                    </div>
+                    <div class="tab" data-tab="allowance">
+                        <i class="fas fa-receipt"></i>
+                        <span>Vales</span>
+                    </div>
+                    <div class="tab" data-tab="fixedBills">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Contas Fixas</span>
+                    </div>
+                    <div class="tab" data-tab="expenses">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Gastos</span>
+                    </div>
+                    <div class="tab" data-tab="receiveThirdParties">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>Receber de Terceiros</span>
+                    </div>
+                    <div class="tab" data-tab="reserves">
+                        <i class="fas fa-piggy-bank"></i>
+                        <span>Reservas</span>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <!-- Tabela de Entradas -->
+                    <div class="tab-pane active" id="tab-income">
+                        <div class="table-wrapper">
+                            <table id="income-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Valor</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="income-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Vales -->
+                    <div class="tab-pane" id="tab-allowance">
+                        <div class="table-wrapper">
+                            <table id="allowance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Valor</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allowance-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Contas Fixas -->
+                    <div class="tab-pane" id="tab-fixedBills">
+                        <div class="table-wrapper">
+                            <table id="fixed-bills-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fixed-bills-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Gastos -->
+                    <div class="tab-pane" id="tab-expenses">
+                        <div class="table-wrapper">
+                            <table id="expenses-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Valor</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expenses-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Receber de Terceiros -->
+                    <div class="tab-pane" id="tab-receiveThirdParties">
+                        <div class="table-wrapper">
+                            <table id="receive-third-parties-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Nome</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="receive-third-parties-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Reservas -->
+                    <div class="tab-pane" id="tab-reserves">
+                        <div class="table-wrapper">
+                            <table id="reserves-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Valor</th>
+                                        <th class="action-cell">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reserves-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Configurações -->
+        <section class="section" id="settings-section">
+            <div class="system-section">
+                <h3><i class="fas fa-cog"></i> Configurações do Sistema</h3>
+                <div class="system-actions">
+                    <button class="danger-btn" onclick="clearSystem()">
+                        <i class="fas fa-trash"></i> Limpar Sistema
+                    </button>
+                    <button class="secondary-btn" onclick="backupData()">
+                        <i class="fas fa-download"></i> Backup dos Dados
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Barra de Navegação Mobile -->
+    <div class="mobile-nav">
+        <div class="nav-item active" data-section="dashboard-section">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-section="actions-section">
+            <i class="fas fa-plus-circle"></i>
+            <span>Ações</span>
+        </div>
+        <div class="nav-item" data-section="tables-section">
+            <i class="fas fa-table"></i>
+            <span>Tabelas</span>
+        </div>
+        <div class="nav-item" data-section="settings-section">
+            <i class="fas fa-cog"></i>
+            <span>Configurações</span>
+        </div>
+    </div>
+
+    <!-- Modais -->
+    <div id="income-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-money-bill-wave"></i> Nova Entrada</h2>
+                <button class="close-modal" onclick="closeModal('income-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-income-name">Descrição da Entrada</label>
+                    <input type="text" id="modal-income-name" placeholder="Ex: Salário, Venda, Freelance...">
+                </div>
+                <div class="form-group">
+                    <label for="modal-income-value">Valor (R$)</label>
+                    <input type="number" id="modal-income-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-income-category">Categoria</label>
+                    <select id="modal-income-category">
+                        <option value="Salário">Salário</option>
+                        <option value="Investimentos">Investimentos</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Vendas">Vendas</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button onclick="addIncome()">
+                        <i class="fas fa-plus"></i> Adicionar Entrada
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="allowance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-receipt"></i> Novo Vale</h2>
+                <button class="close-modal" onclick="closeModal('allowance-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-allowance-name">Descrição do Vale</label>
+                    <input type="text" id="modal-allowance-name" placeholder="Ex: Adiantamento, Vale, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="modal-allowance-value">Valor (R$)</label>
+                    <input type="number" id="modal-allowance-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-row">
+                    <button onclick="addAllowance()">
+                        <i class="fas fa-plus"></i> Adicionar Vale
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fixedBills-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Nova Conta Fixa</h2>
+                <button class="close-modal" onclick="closeModal('fixedBills-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-fixed-bill-name">Descrição</label>
+                    <input type="text" id="modal-fixed-bill-name" placeholder="Ex: Aluguel, Energia, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="modal-fixed-bill-planned">Valor Planejado (R$)</label>
+                    <input type="number" id="modal-fixed-bill-planned" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-fixed-bill-spent">Valor Gasto (R$)</label>
+                    <input type="number" id="modal-fixed-bill-spent" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-fixed-bill-type">Tipo de Pagamento</label>
+                    <select id="modal-fixed-bill-type">
+                        <option value="Pix/débito">Pix/débito</option>
+                        <option value="Crédito Santander">Crédito Santander</option>
+                        <option value="Crédito Nubank">Crédito Nubank</option>
+                        <option value="Pagar a terceiros">Pagar a terceiros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modal-fixed-bill-status">Status</label>
+                    <select id="modal-fixed-bill-status">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Pago">Pago</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button onclick="addFixedBill()">
+                        <i class="fas fa-plus"></i> Adicionar Conta Fixa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="expenses-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Novo Gasto</h2>
+                <button class="close-modal" onclick="closeModal('expenses-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-expense-name">Descrição do Gasto</label>
+                    <input type="text" id="modal-expense-name" placeholder="Ex: Combustível, Alimentação, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="modal-expense-value">Valor (R$)</label>
+                    <input type="number" id="modal-expense-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-expense-type">Tipo de Pagamento</label>
+                    <select id="modal-expense-type">
+                        <option value="Pix/débito">Pix/débito</option>
+                        <option value="Crédito Santander">Crédito Santander</option>
+                        <option value="Crédito Nubank">Crédito Nubank</option>
+                        <option value="Pagar a terceiros">Pagar a terceiros</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button onclick="addExpense()">
+                        <i class="fas fa-plus"></i> Adicionar Gasto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reserves-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-piggy-bank"></i> Nova Reserva/Investimento</h2>
+                <button class="close-modal" onclick="closeModal('reserves-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-reserve-name">Descrição</label>
+                    <input type="text" id="modal-reserve-name" placeholder="Ex: Reserva Emergencial, Ações, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="modal-reserve-value">Valor (R$)</label>
+                    <input type="number" id="modal-reserve-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-reserve-type">Tipo</label>
+                    <select id="modal-reserve-type">
+                        <option value="Reserva de emergência">Reserva de emergência</option>
+                        <option value="Meta">Meta</option>
+                        <option value="Renda fixa/variável">Renda fixa/variável</option>
+                        <option value="Físico">Físico</option>
+                        <option value="Pessoal">Pessoal</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button onclick="addReserve()">
+                        <i class="fas fa-plus"></i> Adicionar Reserva
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Receber de Terceiros -->
+    <div id="receiveThirdParties-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-hand-holding-usd"></i> Receber de Terceiros</h2>
+                <button class="close-modal" onclick="closeModal('receiveThirdParties-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-receive-third-parties-name">Nome</label>
+                    <input type="text" id="modal-receive-third-parties-name" placeholder="Nome da pessoa/empresa">
+                </div>
+                <div class="form-group">
+                    <label for="modal-receive-third-parties-description">Descrição</label>
+                    <textarea id="modal-receive-third-parties-description" placeholder="Observação sobre o valor a receber" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="modal-receive-third-parties-value">Valor (R$)</label>
+                    <input type="number" id="modal-receive-third-parties-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-receive-third-parties-status">Status</label>
+                    <select id="modal-receive-third-parties-status">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Recebido">Recebido</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button onclick="addReceiveThirdParties()">
+                        <i class="fas fa-plus"></i> Adicionar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Editar Item</h2>
+                <button class="close-modal" onclick="closeModal('edit-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-name">Descrição</label>
+                    <input type="text" id="edit-name" placeholder="Descrição do item">
+                </div>
+                <div class="form-group" id="edit-person-name-group" style="display: none;">
+                    <label for="edit-person-name">Nome</label>
+                    <input type="text" id="edit-person-name" placeholder="Nome da pessoa/empresa">
+                </div>
+                <div class="form-group">
+                    <label for="edit-value">Valor (R$)</label>
+                    <input type="number" id="edit-value" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group" id="edit-category-group" style="display: none;">
+                    <label for="edit-category">Categoria</label>
+                    <select id="edit-category">
+                        <option value="Salário">Salário</option>
+                        <option value="Investimentos">Investimentos</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Vendas">Vendas</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="form-group" id="edit-planned-group" style="display: none;">
+                    <label for="edit-planned">Valor Planejado (R$)</label>
+                    <input type="number" id="edit-planned" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group" id="edit-spent-group" style="display: none;">
+                    <label for="edit-spent">Valor Gasto (R$)</label>
+                    <input type="number" id="edit-spent" placeholder="0,00" step="0.01" min="0">
+                </div>
+                <div class="form-group" id="edit-type-group" style="display: none;">
+                    <label for="edit-type">Tipo de Pagamento</label>
+                    <select id="edit-type">
+                        <option value="Pix/débito">Pix/débito</option>
+                        <option value="Crédito Santander">Crédito Santander</option>
+                        <option value="Crédito Nubank">Crédito Nubank</option>
+                        <option value="Pagar a terceiros">Pagar a terceiros</option>
+                    </select>
+                </div>
+                <div class="form-group" id="edit-status-group" style="display: none;">
+                    <label for="edit-status">Status</label>
+                    <select id="edit-status">
+                        <option value="Pendente">Pendente</option>
+                        <option value="Pago">Pago</option>
+                        <option value="Recebido">Recebido</option>
+                    </select>
+                </div>
+                <div class="form-group" id="edit-reserve-type-group" style="display: none;">
+                    <label for="edit-reserve-type">Tipo</label>
+                    <select id="edit-reserve-type">
+                        <option value="Reserva de emergência">Reserva de emergência</option>
+                        <option value="Meta">Meta</option>
+                        <option value="Renda fixa/variável">Renda fixa/variável</option>
+                        <option value="Físico">Físico</option>
+                        <option value="Pessoal">Pessoal</option>
+                    </select>
+                </div>
+                <div class="form-group" id="edit-description-group" style="display: none;">
+                    <label for="edit-description">Descrição</label>
+                    <textarea id="edit-description" placeholder="Observação" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <button onclick="saveEdit()">
+                        <i class="fas fa-save"></i> Salvar Alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i> Operação realizada com sucesso!
+    </div>
+
+    <script>
+        // Dados iniciais
+        let data = {};
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let editingItem = null;
+        let editingCategory = null;
+
+        // Menu Hambúrguer
+        function toggleMenu() {
+            const overlay = document.getElementById('menu-overlay');
+            const sidebar = document.getElementById('menu-sidebar');
+            
+            if (sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+                overlay.style.display = 'none';
+            } else {
+                sidebar.classList.add('active');
+                overlay.style.display = 'block';
+            }
+        }
+
+        // Salvar mês atual no localStorage
+        function saveCurrentMonth() {
+            try {
+                const currentMonthData = {
+                    month: currentMonth,
+                    year: currentYear
+                };
+                localStorage.setItem('financialCurrentMonth', JSON.stringify(currentMonthData));
+            } catch (error) {
+                console.error('Erro ao salvar mês atual:', error);
+            }
+        }
+
+        // Carregar mês atual do localStorage
+        function loadCurrentMonth() {
+            try {
+                const savedMonth = localStorage.getItem('financialCurrentMonth');
+                if (savedMonth) {
+                    const monthData = JSON.parse(savedMonth);
+                    currentMonth = monthData.month;
+                    currentYear = monthData.year;
+                }
+            } catch (error) {
+                console.error('Erro ao carregar mês atual:', error);
+                // Se houver erro, usar o mês atual
+                const now = new Date();
+                currentMonth = now.getMonth();
+                currentYear = now.getFullYear();
+            }
+        }
+
+        // Inicializar dados do mês
+        function initializeMonthData() {
+            const monthKey = `${currentYear}-${currentMonth}`;
+            
+            if (!data[monthKey]) {
+                data[monthKey] = {
+                    income: [],
+                    allowance: [],
+                    fixedBills: [],
+                    expenses: [],
+                    reserves: [],
+                    receiveThirdParties: []
+                };
+            }
+            
+            return data[monthKey];
+        }
+
+        // Obter dados do mês anterior
+        function getPreviousMonthData() {
+            let prevMonth = currentMonth - 1;
+            let prevYear = currentYear;
+            
+            if (prevMonth < 0) {
+                prevMonth = 11;
+                prevYear--;
+            }
+            
+            const prevMonthKey = `${prevYear}-${prevMonth}`;
+            return data[prevMonthKey];
+        }
+
+        // Calcular variação percentual
+        function calculateVariation(current, previous) {
+            if (!previous || previous === 0) return null;
+            return ((current - previous) / previous) * 100;
+        }
+
+        // Carregar dados do localStorage
+        function loadData() {
+            try {
+                const savedData = localStorage.getItem('financialData');
+                
+                if (savedData) {
+                    data = JSON.parse(savedData);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                localStorage.removeItem('financialData');
+                data = {};
+            }
+            
+            // Carregar mês atual antes de inicializar
+            loadCurrentMonth();
+            initializeMonthData();
+            updateMonthDisplay();
+            updateTables();
+            updateDashboard();
+        }
+
+        // Salvar dados no localStorage
+        function saveData() {
+            try {
+                localStorage.setItem('financialData', JSON.stringify(data));
+            } catch (error) {
+                console.error('Erro ao salvar dados:', error);
+                showNotification('Erro ao salvar dados!', true);
+                return;
+            }
+            updateTables();
+            updateDashboard();
+            showNotification('Dados salvos com sucesso!');
+        }
+
+        // Atualizar todas as tabelas
+        function updateTables() {
+            updateIncomeTable();
+            updateAllowanceTable();
+            updateFixedBillsTable();
+            updateExpensesTable();
+            updateReservesTable();
+            updateReceiveThirdPartiesTable();
+        }
+
+        // Atualizar dashboard com cálculos reais
+        function updateDashboard() {
+            const monthData = initializeMonthData();
+            const prevMonthData = getPreviousMonthData();
+            
+            // Garantir que os arrays existam
+            if (!monthData.income) monthData.income = [];
+            if (!monthData.allowance) monthData.allowance = [];
+            if (!monthData.fixedBills) monthData.fixedBills = [];
+            if (!monthData.expenses) monthData.expenses = [];
+            if (!monthData.reserves) monthData.reserves = [];
+            if (!monthData.receiveThirdParties) monthData.receiveThirdParties = [];
+            
+            // Calcular totais atuais
+            const totalIncome = monthData.income.reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            const totalAllowance = monthData.allowance.reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            const totalFixedBills = monthData.fixedBills.reduce((sum, item) => sum + parseFloat(item.spent || 0), 0);
+            const totalExpenses = monthData.expenses.reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            const totalReserves = monthData.reserves.reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            const totalReceiveThirdParties = monthData.receiveThirdParties
+                .filter(item => item.status === 'Pendente')
+                .reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            
+            // Calcular totais do mês anterior
+            const prevTotalIncome = prevMonthData ? prevMonthData.income.reduce((sum, item) => sum + parseFloat(item.value || 0), 0) : 0;
+            const prevTotalAllowance = prevMonthData ? prevMonthData.allowance.reduce((sum, item) => sum + parseFloat(item.value || 0), 0) : 0;
+            const prevTotalFixedBills = prevMonthData ? prevMonthData.fixedBills.reduce((sum, item) => sum + parseFloat(item.spent || 0), 0) : 0;
+            const prevTotalExpenses = prevMonthData ? prevMonthData.expenses.reduce((sum, item) => sum + parseFloat(item.value || 0), 0) : 0;
+            const prevTotalReserves = prevMonthData ? prevMonthData.reserves.reduce((sum, item) => sum + parseFloat(item.value || 0), 0) : 0;
+            const prevTotalReceiveThirdParties = prevMonthData ? 
+                prevMonthData.receiveThirdParties
+                    .filter(item => item.status === 'Pendente')
+                    .reduce((sum, item) => sum + parseFloat(item.value || 0), 0) : 0;
+            
+            // Calcular saldos
+            const totalBalance = totalIncome - totalAllowance - totalFixedBills - totalExpenses;
+            const prevTotalBalance = prevMonthData ? (prevTotalIncome - prevTotalAllowance - prevTotalFixedBills - prevTotalExpenses) : 0;
+            
+            // Calcular faturas
+            const nubankTotal = monthData.fixedBills
+                .filter(item => item.type === 'Crédito Nubank' && item.status === 'Pendente')
+                .reduce((sum, item) => sum + parseFloat(item.spent || 0), 0) +
+                monthData.expenses
+                .filter(item => item.type === 'Crédito Nubank')
+                .reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+                
+            const santanderTotal = monthData.fixedBills
+                .filter(item => item.type === 'Crédito Santander' && item.status === 'Pendente')
+                .reduce((sum, item) => sum + parseFloat(item.spent || 0), 0) +
+                monthData.expenses
+                .filter(item => item.type === 'Crédito Santander')
+                .reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            
+            // Calcular Pagar a Terceiros
+            const thirdPartiesTotal = monthData.fixedBills
+                .filter(item => item.type === 'Pagar a terceiros' && item.status === 'Pendente')
+                .reduce((sum, item) => sum + parseFloat(item.spent || 0), 0) +
+                monthData.expenses
+                .filter(item => item.type === 'Pagar a terceiros')
+                .reduce((sum, item) => sum + parseFloat(item.value || 0), 0);
+            
+            const totalExpensesSum = totalFixedBills + totalExpenses;
+            const prevTotalExpensesSum = prevTotalFixedBills + prevTotalExpenses;
+            
+            // Atualizar dashboard
+            document.getElementById('total-balance').textContent = formatCurrency(totalBalance);
+            document.getElementById('total-income').textContent = formatCurrency(totalIncome);
+            document.getElementById('total-expenses').textContent = formatCurrency(totalExpensesSum);
+            document.getElementById('allowance-dashboard').textContent = formatCurrency(totalAllowance);
+            document.getElementById('fixed-bills-dashboard').textContent = formatCurrency(totalFixedBills);
+            document.getElementById('expenses-dashboard').textContent = formatCurrency(totalExpenses);
+            document.getElementById('third-parties-total').textContent = formatCurrency(thirdPartiesTotal);
+            document.getElementById('receive-third-parties-total').textContent = formatCurrency(totalReceiveThirdParties);
+            document.getElementById('santander-total').textContent = formatCurrency(santanderTotal);
+            document.getElementById('nubank-total').textContent = formatCurrency(nubankTotal);
+            document.getElementById('reserves-total').textContent = formatCurrency(totalReserves);
+            
+            // Calcular e atualizar variações
+            updateTrend('balance-trend', calculateVariation(totalBalance, prevTotalBalance));
+            updateTrend('income-trend', calculateVariation(totalIncome, prevTotalIncome));
+            updateTrend('expenses-trend', calculateVariation(totalExpensesSum, prevTotalExpensesSum));
+            updateTrend('allowance-trend', calculateVariation(totalAllowance, prevTotalAllowance));
+            updateTrend('fixed-bills-trend', calculateVariation(totalFixedBills, prevTotalFixedBills));
+            updateTrend('variable-expenses-trend', calculateVariation(totalExpenses, prevTotalExpenses));
+            updateTrend('third-parties-trend', 0);
+            updateTrend('receive-third-parties-trend', calculateVariation(totalReceiveThirdParties, prevTotalReceiveThirdParties));
+            updateTrend('santander-trend', 0);
+            updateTrend('nubank-trend', 0);
+            updateTrend('reserves-trend', calculateVariation(totalReserves, prevTotalReserves));
+            
+            // Aplicar classe negativa se o saldo for negativo
+            const balanceElement = document.getElementById('total-balance-card');
+            if (totalBalance < 0) {
+                balanceElement.classList.add('negative');
+                balanceElement.classList.remove('positive');
+            } else {
+                balanceElement.classList.add('positive');
+                balanceElement.classList.remove('negative');
+            }
+        }
+
+        // Atualizar indicador de tendência
+        function updateTrend(elementId, variation) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            if (variation === null || isNaN(variation)) {
+                element.innerHTML = '<i class="fas fa-minus"></i> 0%';
+                element.className = 'trend neutral';
+                return;
+            }
+            
+            const isPositive = variation >= 0;
+            const arrow = isPositive ? 'up' : 'down';
+            const absVariation = Math.abs(variation).toFixed(1);
+            
+            element.innerHTML = `<i class="fas fa-arrow-${arrow}"></i> ${absVariation}%`;
+            element.className = `trend ${isPositive ? 'up' : 'down'}`;
+        }
+
+        // Formatar moeda
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(value);
+        }
+
+        // Sistema de notificação
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `<i class="fas fa-${isError ? 'exclamation-circle' : 'check-circle'}"></i> ${message}`;
+            notification.className = `notification ${isError ? 'error' : ''} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Sistema de Abas para Mobile
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover classe ativa de todas as abas
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Adicionar classe ativa à aba clicada
+                    this.classList.add('active');
+                    
+                    // Esconder todos os painéis
+                    document.querySelectorAll('.tab-pane').forEach(pane => {
+                        pane.classList.remove('active');
+                    });
+                    
+                    // Mostrar o painel correspondente
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                });
+            });
+        }
+
+        // Sistema de Navegação Mobile
+        function initMobileNav() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remover classe ativa de todos os itens
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // Adicionar classe ativa ao item clicado
+                    this.classList.add('active');
+                    
+                    // Esconder todas as seções
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Mostrar a seção correspondente
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+        }
+
+        // Funções para modais
+        function openModal(type) {
+            const modal = document.getElementById(`${type}-modal`);
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                // Limpar campos do modal
+                const inputs = modal.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    if (input.type !== 'button') {
+                        input.value = '';
+                    }
+                });
+            }
+        }
+
+        // Função para editar item
+        function editItem(category, id) {
+            const monthData = initializeMonthData();
+            
+            if (monthData[category]) {
+                const item = monthData[category].find(item => item.id === id);
+                if (item) {
+                    editingItem = item;
+                    editingCategory = category;
+                    
+                    // Preencher campos do modal de edição
+                    document.getElementById('edit-name').value = item.name || '';
+                    document.getElementById('edit-value').value = item.value || '';
+                    
+                    // Mostrar/ocultar campos específicos baseados na categoria
+                    document.getElementById('edit-category-group').style.display = category === 'income' ? 'block' : 'none';
+                    document.getElementById('edit-planned-group').style.display = category === 'fixedBills' ? 'block' : 'none';
+                    document.getElementById('edit-spent-group').style.display = category === 'fixedBills' ? 'block' : 'none';
+                    document.getElementById('edit-type-group').style.display = (category === 'fixedBills' || category === 'expenses') ? 'block' : 'none';
+                    document.getElementById('edit-status-group').style.display = (category === 'fixedBills' || category === 'receiveThirdParties') ? 'block' : 'none';
+                    document.getElementById('edit-reserve-type-group').style.display = category === 'reserves' ? 'block' : 'none';
+                    document.getElementById('edit-person-name-group').style.display = category === 'receiveThirdParties' ? 'block' : 'none';
+                    document.getElementById('edit-description-group').style.display = category === 'receiveThirdParties' ? 'block' : 'none';
+                    
+                    // Preencher campos específicos
+                    if (category === 'income') {
+                        document.getElementById('edit-category').value = item.category || 'Salário';
+                    }
+                    if (category === 'fixedBills') {
+                        document.getElementById('edit-planned').value = item.planned || '';
+                        document.getElementById('edit-spent').value = item.spent || '';
+                        document.getElementById('edit-type').value = item.type || 'Pix/débito';
+                        document.getElementById('edit-status').value = item.status || 'Pendente';
+                    }
+                    if (category === 'expenses') {
+                        document.getElementById('edit-type').value = item.type || 'Pix/débito';
+                    }
+                    if (category === 'reserves') {
+                        document.getElementById('edit-reserve-type').value = item.type || 'Reserva de emergência';
+                    }
+                    if (category === 'receiveThirdParties') {
+                        document.getElementById('edit-person-name').value = item.personName || '';
+                        document.getElementById('edit-description').value = item.description || '';
+                        document.getElementById('edit-status').value = item.status || 'Pendente';
+                    }
+                    
+                    openModal('edit');
+                }
+            }
+        }
+
+        function saveEdit() {
+            if (!editingItem || !editingCategory) return;
+            
+            const monthData = initializeMonthData();
+            const item = monthData[editingCategory].find(item => item.id === editingItem.id);
+            
+            if (item) {
+                // Atualizar campos básicos
+                item.name = document.getElementById('edit-name').value;
+                item.value = parseFloat(document.getElementById('edit-value').value) || item.value;
+                
+                // Atualizar campos específicos
+                if (editingCategory === 'income') {
+                    item.category = document.getElementById('edit-category').value;
+                }
+                if (editingCategory === 'fixedBills') {
+                    item.planned = parseFloat(document.getElementById('edit-planned').value) || item.planned;
+                    item.spent = parseFloat(document.getElementById('edit-spent').value) || item.spent;
+                    item.type = document.getElementById('edit-type').value;
+                    item.status = document.getElementById('edit-status').value;
+                }
+                if (editingCategory === 'expenses') {
+                    item.type = document.getElementById('edit-type').value;
+                }
+                if (editingCategory === 'reserves') {
+                    item.type = document.getElementById('edit-reserve-type').value;
+                }
+                if (editingCategory === 'receiveThirdParties') {
+                    item.personName = document.getElementById('edit-person-name').value;
+                    item.description = document.getElementById('edit-description').value;
+                    item.status = document.getElementById('edit-status').value;
+                }
+                
+                closeModal('edit');
+                saveData();
+                showNotification('Item editado com sucesso!');
+                
+                editingItem = null;
+                editingCategory = null;
+            }
+        }
+
+        // Limpar sistema
+        function clearSystem() {
+            if (confirm('⚠️ ATENÇÃO!\n\nTem certeza que deseja limpar TODOS os dados do sistema?\n\nEsta ação não pode ser desfeita e todos os seus registros financeiros serão permanentemente excluídos.')) {
+                localStorage.removeItem('financialData');
+                localStorage.removeItem('financialCurrentMonth');
+                data = {};
+                // Resetar para o mês atual
+                const now = new Date();
+                currentMonth = now.getMonth();
+                currentYear = now.getFullYear();
+                saveCurrentMonth();
+                initializeMonthData();
+                updateTables();
+                updateDashboard();
+                showNotification('Sistema limpo com sucesso! Todos os dados foram removidos.');
+            }
+        }
+
+        // Backup dos dados
+        function backupData() {
+            const backup = JSON.stringify(data);
+            const blob = new Blob([backup], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-financeiro-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Backup realizado com sucesso!');
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Funções para adicionar itens
+        function addIncome() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.income) monthData.income = [];
+            
+            const name = document.getElementById('modal-income-name').value;
+            const value = document.getElementById('modal-income-value').value;
+            const category = document.getElementById('modal-income-category').value;
+            
+            if (name && value) {
+                monthData.income.push({
+                    id: Date.now(),
+                    name,
+                    value: parseFloat(value),
+                    category
+                });
+                
+                closeModal('income-modal');
+                saveData();
+                showNotification('Entrada adicionada com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        function addAllowance() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.allowance) monthData.allowance = [];
+            
+            const name = document.getElementById('modal-allowance-name').value;
+            const value = document.getElementById('modal-allowance-value').value;
+            
+            if (name && value) {
+                monthData.allowance.push({
+                    id: Date.now(),
+                    name,
+                    value: parseFloat(value)
+                });
+                
+                closeModal('allowance-modal');
+                saveData();
+                showNotification('Vale adicionado com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        function addFixedBill() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.fixedBills) monthData.fixedBills = [];
+            
+            const name = document.getElementById('modal-fixed-bill-name').value;
+            const planned = document.getElementById('modal-fixed-bill-planned').value;
+            const spent = document.getElementById('modal-fixed-bill-spent').value;
+            const type = document.getElementById('modal-fixed-bill-type').value;
+            const status = document.getElementById('modal-fixed-bill-status').value;
+            
+            if (name && planned && spent) {
+                monthData.fixedBills.push({
+                    id: Date.now(),
+                    name,
+                    planned: parseFloat(planned),
+                    spent: parseFloat(spent),
+                    type,
+                    status
+                });
+                
+                closeModal('fixedBills-modal');
+                saveData();
+                showNotification('Conta fixa adicionada com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        function addExpense() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.expenses) monthData.expenses = [];
+            
+            const name = document.getElementById('modal-expense-name').value;
+            const value = document.getElementById('modal-expense-value').value;
+            const type = document.getElementById('modal-expense-type').value;
+            
+            if (name && value) {
+                monthData.expenses.push({
+                    id: Date.now(),
+                    name,
+                    value: parseFloat(value),
+                    type
+                });
+                
+                closeModal('expenses-modal');
+                saveData();
+                showNotification('Gasto adicionada com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        function addReserve() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.reserves) monthData.reserves = [];
+            
+            const name = document.getElementById('modal-reserve-name').value;
+            const value = document.getElementById('modal-reserve-value').value;
+            const type = document.getElementById('modal-reserve-type').value;
+            
+            if (name && value) {
+                monthData.reserves.push({
+                    id: Date.now(),
+                    name,
+                    value: parseFloat(value),
+                    type
+                });
+                
+                closeModal('reserves-modal');
+                saveData();
+                showNotification('Reserva adicionada com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        function addReceiveThirdParties() {
+            const monthData = initializeMonthData();
+            
+            if (!monthData.receiveThirdParties) monthData.receiveThirdParties = [];
+            
+            const personName = document.getElementById('modal-receive-third-parties-name').value;
+            const description = document.getElementById('modal-receive-third-parties-description').value;
+            const value = document.getElementById('modal-receive-third-parties-value').value;
+            const status = document.getElementById('modal-receive-third-parties-status').value;
+            
+            if (personName && value) {
+                monthData.receiveThirdParties.push({
+                    id: Date.now(),
+                    personName,
+                    description,
+                    value: parseFloat(value),
+                    status
+                });
+                
+                closeModal('receiveThirdParties-modal');
+                saveData();
+                showNotification('Recebimento adicionado com sucesso!');
+            } else {
+                showNotification('Por favor, preencha todos os campos!', true);
+            }
+        }
+
+        // Funções para atualizar tabelas
+        function updateIncomeTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('income-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.income || monthData.income.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-message">Nenhuma entrada cadastrada</td></tr>';
+                return;
+            }
+            
+            monthData.income.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${formatCurrency(item.value)}</td>
+                    <td class="action-cell">
+                        <button class="edit-btn" onclick="editItem('income', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('income', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateAllowanceTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('allowance-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.allowance || monthData.allowance.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-message">Nenhum vale cadastrado</td></tr>';
+                return;
+            }
+            
+            monthData.allowance.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${formatCurrency(item.value)}</td>
+                    <td class="action-cell">
+                        <button class="edit-btn" onclick="editItem('allowance', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('allowance', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateFixedBillsTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('fixed-bills-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.fixedBills || monthData.fixedBills.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-message">Nenhuma conta fixa cadastrada</td></tr>';
+                return;
+            }
+            
+            monthData.fixedBills.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${formatCurrency(item.spent)}</td>
+                    <td class="${item.status === 'Pago' ? 'status-paid' : 'status-pending'}">${item.status}</td>
+                    <td class="action-cell">
+                        <button class="status-btn" onclick="toggleStatus('fixedBills', ${item.id})">
+                            <i class="fas fa-sync-alt"></i> ${item.status === 'Pago' ? 'Pendente' : 'Pago'}
+                        </button>
+                        <button class="edit-btn" onclick="editItem('fixedBills', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('fixedBills', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateExpensesTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('expenses-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.expenses || monthData.expenses.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-message">Nenhum gasto cadastrado</td></tr>';
+                return;
+            }
+            
+            monthData.expenses.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${formatCurrency(item.value)}</td>
+                    <td class="action-cell">
+                        <button class="edit-btn" onclick="editItem('expenses', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('expenses', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateReservesTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('reserves-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.reserves || monthData.reserves.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="empty-message">Nenhuma reserva cadastrada</td></tr>';
+                return;
+            }
+            
+            monthData.reserves.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${formatCurrency(item.value)}</td>
+                    <td class="action-cell">
+                        <button class="edit-btn" onclick="editItem('reserves', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('reserves', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateReceiveThirdPartiesTable() {
+            const monthData = initializeMonthData();
+            const tbody = document.getElementById('receive-third-parties-tbody');
+            tbody.innerHTML = '';
+            
+            if (!monthData.receiveThirdParties || monthData.receiveThirdParties.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-message">Nenhum recebimento cadastrado</td></tr>';
+                return;
+            }
+            
+            monthData.receiveThirdParties.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.description}</td>
+                    <td>${item.personName}</td>
+                    <td>${formatCurrency(item.value)}</td>
+                    <td class="${item.status === 'Recebido' ? 'status-paid' : 'status-pending'}">${item.status}</td>
+                    <td class="action-cell">
+                        <button class="status-btn" onclick="toggleStatus('receiveThirdParties', ${item.id})">
+                            <i class="fas fa-sync-alt"></i> ${item.status === 'Recebido' ? 'Pendente' : 'Recebido'}
+                        </button>
+                        <button class="edit-btn" onclick="editItem('receiveThirdParties', ${item.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteItem('receiveThirdParties', ${item.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Função para alternar status
+        function toggleStatus(category, id) {
+            const monthData = initializeMonthData();
+            
+            if (monthData[category]) {
+                const item = monthData[category].find(item => item.id === id);
+                if (item) {
+                    if (category === 'fixedBills') {
+                        item.status = item.status === 'Pago' ? 'Pendente' : 'Pago';
+                    } else if (category === 'receiveThirdParties') {
+                        item.status = item.status === 'Recebido' ? 'Pendente' : 'Recebido';
+                    }
+                    saveData();
+                    showNotification('Status atualizado com sucesso!');
+                }
+            }
+        }
+
+        // Função para excluir itens
+        function deleteItem(category, id) {
+            if (confirm('Tem certeza que deseja excluir este item?')) {
+                const monthData = initializeMonthData();
+                
+                if (monthData[category]) {
+                    monthData[category] = monthData[category].filter(item => item.id !== id);
+                    saveData();
+                    showNotification('Item excluído com sucesso!');
+                }
+            }
+        }
+
+        // Funções para navegação entre meses
+        function changeMonth(direction) {
+            currentMonth += direction;
+            
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            
+            // Salvar o mês atual antes de atualizar
+            saveCurrentMonth();
+            updateMonthDisplay();
+            initializeMonthData();
+            updateTables();
+            updateDashboard();
+        }
+
+        function updateMonthDisplay() {
+            const monthNames = [
+                'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            ];
+            
+            document.getElementById('current-month').textContent = 
+                `${monthNames[currentMonth]} ${currentYear}`;
+        }
+
+        // Inicializar a aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateMonthDisplay();
+            initTabs();
+            initMobileNav();
+            showNotification('Sistema carregado com sucesso!');
+        });
+
+        // Salvar o mês atual quando a página for fechada
+        window.addEventListener('beforeunload', function() {
+            saveCurrentMonth();
+        });
+    </script>
+</body>
+</html>
